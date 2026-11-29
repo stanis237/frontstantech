@@ -93,8 +93,8 @@
   <link rel="apple-touch-icon" href="images/logos.png">
 
   <!-- CSS Styles -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/responsive.css?v=2.2">
 
   <!-- Lucide Icons -->
   <script src="js/lucide.min.js"></script>
@@ -115,6 +115,9 @@
 
   <!-- Barre de progression de lecture -->
   <div id="read-progress"></div>
+
+  <!-- Notifications Sociales Flottantes (Preuve sociale messages clients) -->
+  <div id="social-notif"></div>
 
   <!-- Barre d'offre limitée -->
   <div class="countdown-bar" id="countdown-bar">
@@ -340,6 +343,117 @@
       </div>
     </section>
 
+    <!-- ============================================================
+         SECTION TÉMOIGNAGES ANIMÉE (carrousel)
+         ============================================================ -->
+    <section class="testimonials-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-primary"><i data-lucide="star"></i> TÉMOIGNAGES</span>
+          <h2>Ce que Disent Nos Clients</h2>
+          <p>Des dizaines d'entreprises et d'organisations font confiance à STANTECH pour leur transformation digitale et leur équipement IT.</p>
+        </div>
+
+        <div class="testimonials-track-wrap">
+          <div class="testimonials-track" id="testi-track">
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <p class="testi-text">"STANTECH a déployé notre infrastructure cloud et sécurisé nos flux en un temps record. Fiabilité et professionnalisme exemplaires."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">DK</div>
+                <div>
+                  <strong>Didier Kamga</strong>
+                  <span>DSI, BanquePro Cameroun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <p class="testi-text">"Notre système IoT de supervision industrielle tourne parfaitement depuis des mois. Un retour sur investissement immédiat."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">AM</div>
+                <div>
+                  <strong>Aboubakar Maïga</strong>
+                  <span>Directeur Usine, CimAfrique</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <p class="testi-text">"L'équipe STANTECH a conçu notre portail e-commerce sur-mesure. Nos ventes en ligne ont augmenté de plus de 40% dès le premier trimestre."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">CF</div>
+                <div>
+                  <strong>Christelle Fouda</strong>
+                  <span>CEO, MarketPlace237</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <p class="testi-text">"Audit de cybersécurité très rigoureux et formation complète de nos équipes. Nos données sensibles sont enfin à l'abri."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">JN</div>
+                <div>
+                  <strong>Jean Nkurunziza</strong>
+                  <span>RSSI, Groupe Telecom+</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="testi-card">
+              <div class="testi-stars">★★★★★</div>
+              <p class="testi-text">"Matériel informatique certifié livré avec rapidité et garantie. Le service après-vente de STANTECH est irréprochable."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">SB</div>
+                <div>
+                  <strong>Sandrine Bello</strong>
+                  <span>DG, Prestige Solutions Yaoundé</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <button class="testi-btn testi-prev" onclick="testiSlide(-1)" aria-label="Précédent"><i data-lucide="chevron-left"></i></button>
+          <button class="testi-btn testi-next" onclick="testiSlide(1)" aria-label="Suivant"><i data-lucide="chevron-right"></i></button>
+        </div>
+
+        <!-- Indicateurs -->
+        <div class="testi-dots" id="testi-dots"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION SUIVI DE COMMANDE EN TEMPS RÉEL
+         ============================================================ -->
+    <section id="order-tracking" class="order-tracking-section reveal">
+      <div class="container">
+        <div class="tracking-box">
+          <div class="section-header" style="margin-bottom: 2rem;">
+            <span class="badge badge-primary"><i data-lucide="package-search"></i> SUIVI EN DIRECT</span>
+            <h2>Suivez Votre Commande STANTECH</h2>
+            <p>Entrez votre numéro de référence (ex : ST-A1B2C3D4) pour consulter l'état de votre commande en temps réel.</p>
+          </div>
+
+          <form id="home-track-order-form" class="tracking-form">
+            <div class="tracking-input-group">
+              <i data-lucide="hash"></i>
+              <input type="text" id="home-track-input" placeholder="Entrez votre N° de commande (ex: ST-XXXX)" required autocomplete="off" style="text-transform: uppercase;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="padding: 0.9rem 1.8rem;">
+              <i data-lucide="search"></i> Suivre ma commande
+            </button>
+          </form>
+
+          <div id="home-track-result" style="margin-top: 1.5rem;"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Bannière CTA -->
     <section class="cta-section">
 
@@ -481,7 +595,7 @@
   <!-- Scripts -->
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2.2"></script>
   <script>
     // Chargement dynamique des données de la page d'accueil via API
     document.addEventListener('DOMContentLoaded', async () => {

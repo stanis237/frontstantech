@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initFloatingActions();
   // initApkNotificationBanner(); // Remplacé par le chatbot
   initChatbot();
+  initTestimonials();
+  initSocialNotifications();
+  initOrderTracking();
   initScrollReveal();
 
   if (window.lucide) {
@@ -952,5 +955,181 @@ function triggerPWAInstall() {
       alert("📱 Installation rapide :\nOuvrez le menu de votre navigateur (les 3 points en haut à droite) puis sélectionnez 'Installer l'application' ou 'Ajouter à l'écran d'accueil'.");
     }
   }
+}
+
+/* ==========================================================================
+   CARROUSEL DES TÉMOIGNAGES CLIENTS
+   ========================================================================== */
+let testiIndex = 0;
+function initTestimonials() {
+  const track = document.getElementById('testi-track');
+  if (!track) return;
+
+  const cards = track.querySelectorAll('.testi-card');
+  const dotsContainer = document.getElementById('testi-dots');
+  if (!cards.length) return;
+
+  if (dotsContainer) {
+    dotsContainer.innerHTML = '';
+    cards.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'testi-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToTesti(i);
+      dotsContainer.appendChild(dot);
+    });
+  }
+
+  function getVisibleCount() {
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 992) return 2;
+    return 3;
+  }
+
+  function updateSlide(dir = 0) {
+    const visible = getVisibleCount();
+    const max = Math.max(0, cards.length - visible);
+    testiIndex = Math.max(0, Math.min(testiIndex + dir, max));
+
+    const card = cards[0];
+    const cardWidth = card ? (card.offsetWidth + 24) : 0;
+    track.style.transform = `translateX(-${testiIndex * cardWidth}px)`;
+
+    if (dotsContainer) {
+      dotsContainer.querySelectorAll('.testi-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === testiIndex);
+      });
+    }
+  }
+
+  window.testiSlide = function(dir) {
+    const visible = getVisibleCount();
+    const max = Math.max(0, cards.length - visible);
+    if (testiIndex >= max && dir > 0) {
+      testiIndex = 0;
+      updateSlide(0);
+    } else {
+      updateSlide(dir);
+    }
+  };
+
+  function goToTesti(i) {
+    testiIndex = i;
+    updateSlide(0);
+  }
+
+  window.addEventListener('resize', () => {
+    updateSlide(0);
+  });
+
+  // Défilement automatique toutes les 5 secondes
+  let autoSlideTimer = setInterval(() => {
+    window.testiSlide(1);
+  }, 5000);
+
+  track.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+  track.addEventListener('mouseleave', () => {
+    clearInterval(autoSlideTimer);
+    autoSlideTimer = setInterval(() => window.testiSlide(1), 5000);
+  });
+}
+
+/* ==========================================================================
+   NOTIFICATIONS SOCIALES CLIENTS (Messages en direct)
+   ========================================================================== */
+function initSocialNotifications() {
+  const container = document.getElementById('social-notif');
+  if (!container) return;
+
+  const notifData = [
+    { emoji: '💬', name: 'Rodrigue K.', action: 'vient de demander un devis Cloud & Sécurité', time: 'il y a 2 min' },
+    { emoji: '🛒', name: 'Fatima D.', action: 'a commandé un Routeur MikroTik RB5009', time: 'il y a 5 min' },
+    { emoji: '📞', name: 'Emmanuel N.', action: 'consulte nos solutions IoT Industriel', time: 'il y a 8 min' },
+    { emoji: '✅', name: 'Sarah M.', action: 'a validé un contrat de maintenance informatique', time: 'il y a 12 min' },
+    { emoji: '💡', name: 'Alain B.', action: 'a sollicité un audit de cybersécurité', time: 'il y a 18 min' },
+    { emoji: '🏢', name: 'InnoGroup CI', action: 'vient de signer un projet applicatif sur-mesure', time: 'il y a 25 min' },
+    { emoji: '⚡', name: 'Cabinet Alliance', action: 'a commandé 4 postes de travail Dell Latitude', time: 'il y a 32 min' }
+  ];
+
+  let notifQueue = [...notifData];
+
+  function showNotif() {
+    if (!notifQueue.length) notifQueue = [...notifData];
+    const notif = notifQueue.splice(Math.floor(Math.random() * notifQueue.length), 1)[0];
+
+    const el = document.createElement('div');
+    el.className = 'social-notif-item';
+    el.innerHTML = `
+      <span class="notif-emoji">${notif.emoji}</span>
+      <div>
+        <strong>${notif.name}</strong> ${notif.action}
+        <span>${notif.time}</span>
+      </div>
+    `;
+
+    container.appendChild(el);
+
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      el.style.opacity = '0';
+      el.style.transform = 'translateX(-25px) scale(0.9)';
+      setTimeout(() => el.remove(), 450);
+    }, 4500);
+  }
+
+  setTimeout(() => {
+    showNotif();
+    setInterval(showNotif, 9000);
+  }, 3500);
+}
+
+/* ==========================================================================
+   SUIVI DE COMMANDE SUR LA PAGE D'ACCUEIL
+   ========================================================================== */
+function initOrderTracking() {
+  const form = document.getElementById('home-track-order-form');
+  const resultDiv = document.getElementById('home-track-result');
+  const input = document.getElementById('home-track-input');
+  if (!form || !resultDiv || !input) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const orderNum = input.value.trim().toUpperCase();
+    if (!orderNum) return;
+
+    resultDiv.innerHTML = `
+      <div style="display:flex; align-items:center; gap:0.6rem; color:var(--text-muted); font-size:0.95rem;">
+        <i data-lucide="loader-2" class="spin"></i> Recherche de la commande <strong>${orderNum}</strong>...
+      </div>
+    `;
+    if (window.lucide) lucide.createIcons();
+
+    try {
+      if (typeof API === 'undefined' || !API.trackOrder) {
+        throw new Error('Module API non disponible.');
+      }
+      const order = await API.trackOrder(orderNum);
+      resultDiv.innerHTML = `
+        <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 14px; padding: 1.4rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom: 0.8rem;">
+            <strong style="color: #059669; font-size: 1.15rem;">Commande ${order.order_number}</strong>
+            <span class="badge badge-primary">${order.status_display || order.status}</span>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; font-size: 0.9rem; color: var(--text-main);">
+            <div><span style="color: var(--text-muted);">Client :</span> <strong>${order.customer_name || '—'}</strong></div>
+            <div><span style="color: var(--text-muted);">Total :</span> <strong>${API.formatPrice(order.total_amount)}</strong></div>
+            <div><span style="color: var(--text-muted);">Date :</span> <strong>${order.created_at || '—'}</strong></div>
+          </div>
+        </div>
+      `;
+    } catch (err) {
+      resultDiv.innerHTML = `
+        <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 1rem; color: #ef4444; font-size: 0.92rem;">
+          <i data-lucide="alert-circle" style="width:16px;height:16px;vertical-align:middle;margin-right:0.4rem;"></i>
+          ${err.message || 'Commande introuvable. Vérifiez votre numéro de référence.'}
+        </div>
+      `;
+    }
+    if (window.lucide) lucide.createIcons();
+  });
 }
 
